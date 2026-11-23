@@ -7,6 +7,9 @@
 - [Active Reconnaissance](#active-reconnaissance)
 	- [First Look at a Host](#first-look-at-a-host)
 	- [DNS Records](#dns-records)
+ 	- [pop3](#pop3)
+  - - [With SSL](#with-ssl)
+  	- [imap](#imap)
 	- [Identify OS Codename from Service Version](#identify-os-codename-from-service-version)
 	- [Reconnaissance Frameworks](#reconnaissance-frameworks)
 - [Service Enumeration](#service-enumeration)
@@ -318,6 +321,18 @@ FTP commands:
 1. Query records: `dig any domain.htb @<IP>`
 2. Attempt zone transfer: `dig axfr domain.htb @<IP>` — if it works, reveals full infrastructure
 3. Subdomain brute force: dnsenum, subfinder, amass
+
+### POP3
+
+#### With SSL
+
+Connect
+```bash
+openssl s_client -connect 10.129.239.191:995 -crlf -quiet
+```
+
+### IMAP
+
 
 ### SMB (port 445)
 
