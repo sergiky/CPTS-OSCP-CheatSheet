@@ -7,9 +7,6 @@
 - [Active Reconnaissance](#active-reconnaissance)
 	- [First Look at a Host](#first-look-at-a-host)
 	- [DNS Records](#dns-records)
- 	- [pop3](#pop3)
-  - - [With SSL](#with-ssl)
-  	- [imap](#imap)
 	- [Identify OS Codename from Service Version](#identify-os-codename-from-service-version)
 	- [Reconnaissance Frameworks](#reconnaissance-frameworks)
 - [Service Enumeration](#service-enumeration)
@@ -378,6 +375,7 @@ gpp-decrypt <cpassword_value>
 3. With credentials, check Kerberoasting: `impacket-GetUserSPNs domain.htb/user:pass`
 
 ### NFS (ports 111 and 2049)
+By default doesn't need password, but can be configurated for whitelisted IP, kerberos, UID/GID...
 
 1. View mounts: `showmount -e <IP>`
 2. Mount: `sudo mount -t nfs <IP>:/ ./target-NFS/ -o nolock`
@@ -1476,17 +1474,29 @@ netstat -an | findStr /i "TCP"
 
 ### Checklist
 
-1. **Sudo:** `sudo -l` → look at [GTFOBins](https://gtfobins.org/)
-2. **SUID binaries:** `find / -perm -4000 -type f 2>/dev/null` → check GTFOBins
-3. **Capabilities:** `getcap -r / 2>/dev/null`
-4. **Cron jobs:** check `/etc/crontab`, `/etc/cron.d`, `/var/spool/cron/crontabs/root` — editable files
-5. **SSH keys:** look for `id_rsa` in `/home/*/.ssh/` and `/root/.ssh/` — if readable, you can authenticate
-6. **Exposed credentials:** config files, logs, `.bash_history`
-7. **Vulnerable software:** `dpkg -l` → look for CVEs
-8. **Kernel exploits:** search CVE by kernel version (`uname -r`) — e.g.: DirtyCow CVE-2016-5195
-9. **Password reuse**
+1. **Exposed credentials:** config files, logs, `.bash_history`
+2. **Sudo:** `sudo -l` → look at [GTFOBins](https://gtfobins.org/)
+3. **SUID binaries:** `find / -perm -4000 -type f 2>/dev/null` → check GTFOBins
+4. **Capabilities:** `getcap -r / 2>/dev/null`
+5. Search who can log in. `cat /etc/passwd | grep sh`
+	1. Search files created by the user `find / -type f -user USER 2>/dev/null`
+6. **Cron jobs:** check `/etc/crontab`, `/etc/cron.d`, `/var/spool/cron/crontabs/root` — editable files
+7. **SSH keys:** look for `id_rsa` in `/home/*/.ssh/` and `/root/.ssh/` — if readable, you can authenticate
+8. **Password reuse**
+9. Internal services not exposed running in ports. `ss/netstat -tulnp`
 10. **NFS no_root_squash:** mount share and create SUID binary
 11. **Automated tools:** LinPeas, LinEnum, linuxprivchecker
+12. **Vulnerable software:** `dpkg -l` → look for CVEs
+13. **Kernel exploits:** search CVE by kernel version (`uname -r`) — e.g.: DirtyCow CVE-2016-5195
+
+### Internal services
+
+With `ss/netstat -tulnp` you can find open ports that you don't see before. You can use grep if you want to identify better.
+
+One time you have identify some suspecious port you can use `curl` or `nc/netcat` inside the target to obtain more information, before do the port forwarding
+
+
+
 
 ### Add SUID privilege to the bash
 
