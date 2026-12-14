@@ -1474,20 +1474,27 @@ netstat -an | findStr /i "TCP"
 
 ### Checklist
 
-1. **Exposed credentials:** config files, logs, `.bash_history`
+1. Where we are. In a container, VM, machine, cloud instance?
 2. **Sudo:** `sudo -l` → look at [GTFOBins](https://gtfobins.org/)
 3. **SUID binaries:** `find / -perm -4000 -type f 2>/dev/null` → check GTFOBins
-4. **Capabilities:** `getcap -r / 2>/dev/null`
-5. Search who can log in. `cat /etc/passwd | grep sh`
+4. Check environment variables, `env`
+5. **Exposed credentials:** config files, logs, `.bash_history`, configuration files (web tools exposed, other tools... (search **config file** path of this tools on google)). **Always check all the config files**, it is possible that ones doesn't give you what you want, however, it is possible that other give you.
+6. **Capabilities:** `getcap -r / 2>/dev/null`
+7. Search who can log in. `cat /etc/passwd | grep sh`
 	1. Search files created by the user `find / -type f -user USER 2>/dev/null`
-6. **Cron jobs:** check `/etc/crontab`, `/etc/cron.d`, `/var/spool/cron/crontabs/root` — editable files
-7. **SSH keys:** look for `id_rsa` in `/home/*/.ssh/` and `/root/.ssh/` — if readable, you can authenticate
-8. **Password reuse**
-9. Internal services not exposed running in ports. `ss/netstat -tulnp`
-10. **NFS no_root_squash:** mount share and create SUID binary
-11. **Automated tools:** LinPeas, LinEnum, linuxprivchecker
-12. **Vulnerable software:** `dpkg -l` → look for CVEs
-13. **Kernel exploits:** search CVE by kernel version (`uname -r`) — e.g.: DirtyCow CVE-2016-5195
+8. **Cron jobs:** check `/etc/crontab`, `/etc/cron.d`, `/var/spool/cron/crontabs/root` — editable files
+9. Check running process, `ps aux`
+10. **SSH keys:** look for `id_rsa` in `/home/*/.ssh/` and `/root/.ssh/` — if readable, you can authenticate
+11. **Password reuse**
+12. Check web server (apache, nginx) configuration to see if virtual hosting is applied
+13. Internal services not exposed running in ports. `ss/netstat -tulnp`
+14. Check `/etc/hosts`
+15. Chech path, `$PATH`
+16. **NFS no_root_squash:** mount share and create SUID binary
+17. Search connected disks
+18. **Automated tools:** LinPeas, LinEnum, linuxprivchecker
+19. **Vulnerable software:** `dpkg -l` → look for CVEs
+20. **Kernel exploits:** search CVE by kernel version (`uname -r`) — e.g.: DirtyCow CVE-2016-5195
 
 ### Internal services
 
