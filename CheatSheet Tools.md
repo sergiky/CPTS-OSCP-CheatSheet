@@ -166,7 +166,7 @@
 - [ActiveDirectory PowerShell Module](#activedirectory-powershell-module)
 - [Shares](#shares)
 - [Snaffler](#snaffler)
-
+- [Bookmarks](#bookmarks)
 
 ---
 
@@ -3010,3 +3010,10 @@ Snaffler.exe -s -d inlanefreight.local -o snaffler.log -v data
 - `/usr/share/wordlists/seclists/Password/Common-Password/10k-common-credentials...`
 - `/usr/share/wordlists/seclists/Password/Common-Password/xato-net-10-million...`
 
+# Bookmarks
+Search paths or URLs in the source code of a website with the following bookmark.
+Add the code in URL field when create the bookmark.
+You can copy all this, add the domain and use httpx for example to verify status code and discard false positives
+```
+javascript:(async function(){let scanningDiv=document.createElement("div");scanningDiv.style.position="fixed",scanningDiv.style.bottom="0",scanningDiv.style.left="0",scanningDiv.style.width="100%",scanningDiv.style.maxHeight="50%",scanningDiv.style.overflowY="scroll",scanningDiv.style.backgroundColor="white",scanningDiv.style.color="black",scanningDiv.style.padding="10px",scanningDiv.style.zIndex="9999",scanningDiv.style.borderTop="2px solid black",scanningDiv.innerHTML="<h4>Scanning...</h4>",document.body.appendChild(scanningDiv);let e=[],t=new Set;async function n(e){try{const t=await fetch(e);return t.ok?await t.text():(console.error(`Failed to fetch ${e}: ${t.status}`),null)}catch(t){return console.error(`Error fetching ${e}:`,t),null}}function o(e){return(e.startsWith("/")||e.startsWith("./")||e.startsWith("../"))&&!e.includes(" ")&&!/[^\x20-\x7E]/.test(e)&&e.length>1&&e.length<200}function s(e){return[...e.matchAll(/[%27"]((?:\/|\.\.\/|\.\/)[^%27"]+)[%27"]/g)].map(e=>e[1]).filter(o)}async function c(o){if(t.has(o))return;t.add(o),console.log(`Fetching and processing: ${o}`);const c=await n(o);if(c){const t=s(c);e.push(...t)}}const l=performance.getEntriesByType("resource").map(e=>e.name);console.log("Resources found:",l);for(const e of l)await c(e);const i=[...new Set(e)];console.log("Final list of unique paths:",i),console.log("All scanned resources:",Array.from(t)),scanningDiv.innerHTML=`<h4>Unique Paths Found:</h4><ul>${i.map(e=>`<li>${e}</li>`).join("")}</ul>`})();
+```
